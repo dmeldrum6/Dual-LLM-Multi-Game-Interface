@@ -8,7 +8,7 @@ import { ModeratorBar } from './components/ModeratorBar';
 import { PlayerCard } from './components/PlayerCard';
 import { getSetup, SetupPanel } from './components/SetupPanel';
 import { Scoreboard } from './components/Scoreboard';
-import { ChessBoard, Connect4Board, OthelloBoard } from './components/Boards';
+import { ChessBoard, Connect4Board, KameaBoard, OthelloBoard } from './components/Boards';
 import { Feed } from './components/Feed';
 import { ConversationView, StoryView } from './components/TextStages';
 
@@ -20,7 +20,7 @@ const THEMES: { id: Theme; icon: typeof Sun; label: string }[] = [
   { id: 'dark', icon: Moon, label: 'Dark' },
 ];
 
-const GAME_ICONS: Record<string, typeof Sun> = { chess: ChessKnight, othello: CircleDot, connect4: Columns4, conversation: MessagesSquare, story: BookOpen };
+const GAME_ICONS: Record<string, typeof Sun> = { chess: ChessKnight, othello: CircleDot, kamea: Square, connect4: Columns4, conversation: MessagesSquare, story: BookOpen };
 
 const isActive = (s: session.Status) => s === 'running' || s === 'paused' || s === 'error';
 
@@ -114,6 +114,7 @@ function Stage() {
   else if (game.id === 'chess') main = <ChessBoard state={state} />;
   else if (game.id === 'othello') main = <OthelloBoard state={state} hints={!session.result.value} />;
   else if (game.id === 'connect4') main = <Connect4Board state={state} />;
+  else if (game.id === 'kamea') main = <KameaBoard state={state} />;
   else if (game.id === 'story') main = <StoryView state={state} entries={entries} players={ps} title={setup.premise} finished={!!session.result.value} />;
   else main = <ConversationView entries={entries} players={ps} empty={`Topic: ${setup.topic}`} />;
 
