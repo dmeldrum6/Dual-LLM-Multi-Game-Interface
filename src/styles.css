@@ -1425,3 +1425,23 @@ input[type='range'] {
     padding: 12px;
   }
 }
+
+.kamea {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  aspect-ratio: 1;
+  container-type: inline-size;
+  gap: 2px;
+  border-radius: 6px;
+  overflow: hidden;
+}
+.km { position: relative; display: grid; place-items: center; color: #fff; font: bold 6cqw/1 sans-serif; }
+.km-r { background: #ad4053; }
+.km-b { background: #326593; }
+.km-y { background: #e9b44c; color: #563609; }
+.km-p { background: #7052a9; }
+.km-last { box-shadow: inset 0 0 0 0.65cqw #ffe6a7; }
+.km-piece { position: absolute; inset: 14%; border-radius: 50%; box-shadow: inset 0 -0.6cqw #0003, 0 0.5cqw 1cqw #0004; }
+.km-W { background: #fffcf1; }
+.km-B { background: #20212b; border: 1px solid #ffffff88; }
+.km-mark { position: absolute; bottom: 3%; right: 3%; background: #212330; color: white; font-size: 3.4cqw; width: 4cqw; line-height: 4cqw; text-align: center; border-radius: 50%; }

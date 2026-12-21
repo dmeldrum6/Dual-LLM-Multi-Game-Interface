@@ -1,3 +1,4 @@
+import { type KameaState, square, tiles } from '../games/kamea';
 import { useMemo } from 'preact/hooks';
 import { ChessBishop, ChessKing, ChessKnight, ChessPawn, ChessQueen, ChessRook } from 'lucide-preact';
 import { replay, type ChessState } from '../games/chess';
@@ -125,6 +126,25 @@ export function OthelloBoard({ state, hints }: { state: OthelloState; hints: boo
           }),
         )}
       </div>
+    </div>
+  );
+}
+
+export function KameaBoard({ state }: { state: KameaState }) {
+  const marks: Record<string, string> = { r: '+', b: '×', y: '⬡', p: '✳' };
+  const powers: Record<string, string> = { r: 'straight', b: 'diagonal', y: 'leap', p: 'prism' };
+  return (
+    <div class="board-wrap">
+      <div class="kamea" role="img" aria-label={Array.from(state.board, (p, i) =>
+        square(i) + ' ' + powers[tiles[i]] + ' ' + (p === '.' ? 'empty' : p === 'W' ? 'white' : 'black')).join(', ')}>
+        {[...state.board].map((piece, i) => (
+          <div key={i} class={'km km-' + tiles[i] + (state.last?.from === i || state.last?.to === i ? ' km-last' : '')}>
+            {piece !== '.' && <span class={'km-piece km-' + piece} />}
+            <span class={piece === '.' ? '' : 'km-mark'}>{marks[tiles[i]]}</span>
+          </div>
+        ))}
+      </div>
+      <small>+ Straight · × Diagonal · ⬡ Leap · ✳ Prism</small>
     </div>
   );
 }

@@ -52,7 +52,7 @@ export function SetupPanel({ id, locked }: { id: string; locked: boolean }) {
             <Num id={id} k="maxMoves" label="Move limit (then adjudicate on material)" min={20} max={200} />
           </>
         )}
-        {(id === 'othello' || id === 'connect4') && <Toggle id={id} k="showLegalMoves" label="Show legal moves to the models" />}
+        {(id === 'kamea' || id === 'othello' || id === 'connect4') && <Toggle id={id} k="showLegalMoves" label="Show legal moves to the models" />}
         {id === 'conversation' && (
           <>
             <div class="segmented" role="radiogroup" aria-label="Format">

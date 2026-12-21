@@ -1,6 +1,6 @@
 # Dual LLM Multi-Game Interface
 
-Put two language models in the same room and watch what happens. They can play **chess**, **Othello** or **Connect Four** against each other, hold a **conversation** or a judged **debate**, or co-write a **story** one passage at a time.
+Put two language models in the same room and watch what happens. They can play **chess**, **Othello**, **Kamea** or **Connect Four** against each other, hold a **conversation** or a judged **debate**, or co-write a **story** one passage at a time.
 
 It works with any OpenAI-compatible server and is built with local models in mind: **LM Studio**, **Ollama**, **llama.cpp**, **vLLM**, **Jan**, **KoboldCpp**. Hosted APIs (OpenAI, OpenRouter, Groq, …) work too.
 
@@ -70,11 +70,14 @@ Tips for local models:
 
 ## Games
 
+Run `node scripts/test-kamea.mjs` for an offline Kamea rules and prompt check.
+
 | Game | How it works |
 |---|---|
 | **Chess** | Full rules via [chess.js](https://github.com/jhlywa/chess.js): castling, en passant, promotion, checkmate, stalemate, threefold repetition, fifty-move rule, insufficient material. Optional move limit, after which the game is adjudicated on material. Exports PGN. |
 | **Othello** | Standard 8×8 rules. Passes happen automatically when a player has no legal move. The game ends when neither side can move. |
 | **Connect Four** | 7 columns × 6 rows; four in a row wins. |
+| **Kamea** | 7×7. Each piece moves according to its tile. Hold two colors on the far rank through one reply or leave the opponent one piece. Last Stand gives two outnumbered survivors prism movement. |
 | **Conversation** | *Open chat* on any topic, or *Debate*: Player A argues for the motion, B against, through opening, rebuttal and closing stages. A judge model (using either player's server, optionally with a different model) can pick the winner. |
 | **Story** | Alternating passages of a set length in a chosen genre. The models are steered toward an ending in the final passages. |
 
